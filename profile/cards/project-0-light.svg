@@ -43,7 +43,6 @@ text { font-family: 'JetBrains Mono', monospace; }
   
     <g><rect class="m-sq" x="552" y="26" width="11" height="11" rx="2.2" fill="#005F75" style="animation-delay:0.15s"/><rect class="m-sq" x="567" y="26" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.25s"/><rect class="m-sq" x="582" y="26" width="11" height="11" rx="2.2" fill="#0099B8" style="animation-delay:0.35s"/><rect class="m-sq" x="552" y="41" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.25s"/><rect class="m-sq" x="567" y="41" width="11" height="11" rx="2.2" fill="#A7E4EE" style="animation-delay:0.35s"/><rect class="m-sq" x="582" y="41" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.45s"/><rect class="m-sq" x="552" y="56" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.35s"/><rect class="m-sq" x="567" y="56" width="11" height="11" rx="2.2" fill="#A7E4EE" style="animation-delay:0.45s"/><rect class="m-sq" x="582" y="56" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.55s"/></g>
 
-    <!-- Repo square icon + name -->
     <g class="proj-head">
       <rect x="32" y="30" width="24" height="24" rx="5" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1.2"/>
       <rect x="38" y="36" width="5" height="5" rx="1" fill="#0099B8"/>
@@ -55,7 +54,6 @@ text { font-family: 'JetBrains Mono', monospace; }
 
     <g class="proj-body"><text x="32" y="96" font-size="14" font-weight="400" fill="#54737A">Core framework mod for Survivalcraft 2 with custom</text><text x="32" y="118" font-size="14" font-weight="400" fill="#54737A">UI widgets, shaders, and command systems.</text></g>
 
-    <!-- Bottom bar: language dot + tags -->
     <g class="proj-foot">
       <rect x="32" y="180" width="12" height="12" rx="3" fill="#0099B8"/>
       <text x="52" y="190.5" font-size="13.5" font-weight="700" fill="#0A1F24">C#</text>

@@ -10,7 +10,8 @@
       "top": 0.08,
       "size": 0.66
     },
-    "gridSize": 40
+    "gridSize": 40,
+    "mode": "animated-cat"
   },
   "about": [
     {

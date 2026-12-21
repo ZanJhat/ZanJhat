@@ -36,17 +36,17 @@ text { font-family: 'JetBrains Mono', monospace; }
   <rect x="0.75" y="0.75" width="303.5" height="82.5" rx="14" fill="#EEF8FA" stroke="#CCE4EA" stroke-width="1.5"/>
   
     <g class="l-icon">
-      <rect x="18" y="18" width="48" height="48" rx="10" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1.2"/>
-      <g transform="translate(28, 28) scale(1.1667)">
+      <rect x="16" y="18" width="48" height="48" rx="10" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1.2"/>
+      <g transform="translate(26, 28) scale(1.1667)">
     <g fill="none" stroke="#0099B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/>
       <polyline points="3.5,6 12,13 20.5,6"/>
     </g></g>
     </g>
     <g class="l-text">
-      <text x="80" y="38" font-size="16" font-weight="700" fill="#0A1F24">Email</text>
-      <text x="80" y="58" font-size="12" font-weight="400" fill="#54737A">vannhatle123@gmail.com</text>
+      <text x="76" y="38" font-size="16" font-weight="700" fill="#0A1F24">Email</text>
+      <text x="76" y="57.5" font-size="10.5" font-weight="400" fill="#54737A">vannhatle123@gmail.com</text>
     </g>
-    <g><rect class="l-sq" x="263" y="30" width="9" height="9" rx="2" fill="#4CC9DE" style="animation-delay:0.15s"/><rect class="l-sq" x="275" y="30" width="9" height="9" rx="2" fill="#0099B8" style="animation-delay:0.24s"/><rect class="l-sq" x="263" y="42" width="9" height="9" rx="2" fill="#0099B8" style="animation-delay:0.33s"/><rect class="l-sq" x="275" y="42" width="9" height="9" rx="2" fill="#005F75" style="animation-delay:0.42s"/></g>
+    <g><rect class="l-sq" x="267" y="31" width="8.5" height="8.5" rx="2" fill="#4CC9DE" style="animation-delay:0.15s"/><rect class="l-sq" x="278" y="31" width="8.5" height="8.5" rx="2" fill="#0099B8" style="animation-delay:0.24s"/><rect class="l-sq" x="267" y="42" width="8.5" height="8.5" rx="2" fill="#0099B8" style="animation-delay:0.33s"/><rect class="l-sq" x="278" y="42" width="8.5" height="8.5" rx="2" fill="#005F75" style="animation-delay:0.42s"/></g>
   
 </svg>

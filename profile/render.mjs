@@ -136,7 +136,6 @@ for (const val of Object.values(simpleIcons)) {
 }
 
 const CUSTOM_LINE_ICONS = {
-  // Crisp C# hexagon & hash line icon (24x24 viewBox)
   csharp: (color) => `
     <g fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/>
@@ -146,7 +145,6 @@ const CUSTOM_LINE_ICONS = {
       <line x1="13" y1="10.8" x2="17.5" y2="10.8"/>
       <line x1="12.7" y1="13.2" x2="17.2" y2="13.2"/>
     </g>`,
-  // Crisp GLSL shader cube / wireframe prism line icon (24x24 viewBox)
   glsl: (color) => `
     <g fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2"/>
@@ -156,13 +154,11 @@ const CUSTOM_LINE_ICONS = {
       <line x1="12" y1="12" x2="12" y2="21.5"/>
       <circle cx="12" cy="12" r="2.2" fill="${color}" stroke="none"/>
     </g>`,
-  // Crisp envelope line icon for Email (24x24 viewBox)
   email: (color) => `
     <g fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/>
       <polyline points="3.5,6 12,13 20.5,6"/>
     </g>`,
-  // Generic fallback code icon
   default: (color) => `
     <g fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="18" height="18" rx="3"/>
@@ -272,7 +268,7 @@ function buildPixelNameBitmap(name) {
 }
 
 // ---------------------------------------------------------------------------
-// Avatar Processing (40x40 grid of 7 shades + empty background)
+// Avatar Processing (optional photo mode via sharp)
 // ---------------------------------------------------------------------------
 async function processAvatar(config) {
   const avatarPath = path.resolve(ROOT, config.avatar.path);
@@ -280,7 +276,7 @@ async function processAvatar(config) {
   const img = sharp(avatarPath);
   const meta = await img.metadata();
   const minDim = Math.min(meta.width, meta.height);
-  const crop = config.avatar.crop || { left: 0.13, top: 0.08, size: 0.74 };
+  const crop = config.avatar.crop || { left: 0.14, top: 0.08, size: 0.66 };
   const extractSize = Math.max(1, Math.round(minDim * crop.size));
   const extractLeft = Math.max(0, Math.min(meta.width - extractSize, Math.round(meta.width * crop.left)));
   const extractTop = Math.max(0, Math.min(meta.height - extractSize, Math.round(meta.height * crop.top)));
@@ -295,85 +291,55 @@ async function processAvatar(config) {
   const n = gridSize;
   const lum = new Float32Array(n * n);
   const sat = new Float32Array(n * n);
-  const rgb = new Array(n * n);
-
   for (let i = 0; i < n * n; i++) {
     const r = data[i * 3];
     const g = data[i * 3 + 1];
     const b = data[i * 3 + 2];
-    rgb[i] = [r, g, b];
     lum[i] = 0.299 * r + 0.587 * g + 0.114 * b;
     const mx = Math.max(r, g, b);
     const mn = Math.min(r, g, b);
     sat[i] = mx === 0 ? 0 : (mx - mn) / mx;
   }
 
-  // Detect plain/outer background using a clean portrait oval + corner flood-fill
-  // Keeps the round face intact while turning outer corners & flat wall into empty squares
   const isBg = new Uint8Array(n * n);
   const cx = (n - 1) * 0.5;
   const cy = (n - 1) * 0.52;
   const rx = n * 0.49;
   const ry = n * 0.48;
+  const distAt = (x, y) => Math.hypot((x - cx) / rx, (y - cy) / ry);
 
-  const distAt = (x, y) => {
-    const dx = (x - cx) / rx;
-    const dy = (y - cy) / ry;
-    return Math.sqrt(dx * dx + dy * dy);
-  };
-
-  // Mark pixels outside outer ellipse as background
   for (let y = 0; y < n; y++) {
     for (let x = 0; x < n; x++) {
-      const d = distAt(x, y);
-      const idx = y * n + x;
-      if (d > 1.02) {
-        isBg[idx] = 1;
-      }
+      if (distAt(x, y) > 1.02) isBg[y * n + x] = 1;
     }
   }
 
-  // Flood-fill plain bright wall from top corners inward (stopping at face boundary)
-  const queue = [];
+  const queue = [[0, 0], [n - 1, 0], [0, 2], [n - 1, 2]];
   const visited = new Uint8Array(n * n);
-  for (const [sx, sy] of [[0, 0], [n - 1, 0], [0, 2], [n - 1, 2]]) {
-    const idx = sy * n + sx;
-    queue.push([sx, sy]);
-    visited[idx] = 1;
-  }
+  for (const [sx, sy] of queue) visited[sy * n + sx] = 1;
 
   while (queue.length) {
     const [x, y] = queue.shift();
     const idx = y * n + x;
     const d = distAt(x, y);
-    // Treat outer bright wall or outer non-face corner area as background
-    const isWall = lum[idx] > 212 && sat[idx] < 0.16 && y < n * 0.45 && d > 0.72;
-    const isCornerBackdrop = d > 0.88;
-    if (isWall || isCornerBackdrop) {
+    if ((lum[idx] > 212 && sat[idx] < 0.16 && y < n * 0.45 && d > 0.72) || d > 0.88) {
       isBg[idx] = 1;
       for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
-        if (nx >= 0 && nx < n && ny >= 0 && ny < n) {
-          const nIdx = ny * n + nx;
-          if (!visited[nIdx]) {
-            visited[nIdx] = 1;
-            queue.push([nx, ny]);
-          }
+        if (nx >= 0 && nx < n && ny >= 0 && ny < n && !visited[ny * n + nx]) {
+          visited[ny * n + nx] = 1;
+          queue.push([nx, ny]);
         }
       }
     }
   }
 
-  // Contrast-stretch foreground luminance across 4th..96th percentiles for rich 7-shade detail
   const fgLums = [];
-  for (let i = 0; i < n * n; i++) {
-    if (!isBg[i]) fgLums.push(lum[i]);
-  }
+  for (let i = 0; i < n * n; i++) if (!isBg[i]) fgLums.push(lum[i]);
   fgLums.sort((a, b) => a - b);
   const lo = fgLums[Math.floor(fgLums.length * 0.04)] ?? 0;
   const hi = fgLums[Math.floor(fgLums.length * 0.96)] ?? 255;
   const span = Math.max(1, hi - lo);
 
-  // Store normalized brightness 0..6 (0 = darkest, 6 = brightest) or -1 for empty background
   const grid = Array.from({ length: n }, () => new Int8Array(n));
   for (let y = 0; y < n; y++) {
     for (let x = 0; x < n; x++) {
@@ -386,8 +352,224 @@ async function processAvatar(config) {
       }
     }
   }
-
   return grid;
+}
+
+// ---------------------------------------------------------------------------
+// Animated Pixel-Art Cat (24x24 rounded cyan squares, CSS-only motion)
+// ---------------------------------------------------------------------------
+function renderAnimatedPixelCat(p, mode, startX, startY, dur) {
+  const n = 24;
+  const sq = 12;
+  const gap = 2;
+  const pitch = sq + gap; // 14px -> 334px total inside 340x340
+  const ox = startX + 3;
+  const oy = startY + 3;
+
+  // Color palette for the pixel cat in light & dark modes
+  const C =
+    mode === 'dark'
+      ? {
+          bg: p.squares[0],
+          '1': '#0B4657', // deep outline / tabby stripes
+          '2': '#0E7B94', // main coat
+          '3': '#26B6D4', // cheek / lighter coat
+          '4': '#90F0FD', // bright muzzle / chest / paws / inner ears
+          E: '#06151A',   // expressive dark pupil
+          G: '#FFFFFF',   // eye sparkle glint
+          N: '#67E8F9',   // glowing cyan nose
+          W: '#38BDF8',   // whiskers
+          S: '#67E8F9',   // floating pixel sparkles
+        }
+      : {
+          bg: p.squares[0],
+          '1': '#004152', // deep outline / tabby stripes
+          '2': '#007C99', // main coat
+          '3': '#38BCD4', // cheek / lighter coat
+          '4': '#C9EFF6', // bright muzzle / chest / paws / inner ears
+          E: '#051E26',   // expressive dark pupil
+          G: '#FFFFFF',   // eye sparkle glint
+          N: '#00A8C8',   // cute accent nose
+          W: '#007C99',   // whiskers
+          S: '#0099B8',   // floating pixel sparkles
+        };
+
+  // Background 24x24 square grid
+  const bgSquares = [];
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const x = ox + c * pitch;
+      const y = oy + r * pitch;
+      bgSquares.push(
+        `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.6" fill="${C.bg}" opacity="0.62"/>`
+      );
+    }
+  }
+
+  const drawPixels = (rows, rowOffset = 0, extraClass = '') => {
+    const out = [];
+    rows.forEach((rowStr, rIdx) => {
+      const r = rIdx + rowOffset;
+      for (let c = 0; c < rowStr.length; c++) {
+        const ch = rowStr[c];
+        if (ch === '.' || !C[ch]) continue;
+        const x = ox + c * pitch;
+        const y = oy + r * pitch;
+        const delay = (((c + r) / (2 * n)) * 0.9).toFixed(2);
+        const cls = extraClass ? ` class="${extraClass}"` : '';
+        out.push(
+          `<rect${cls} x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.6" fill="${C[ch]}" style="animation-delay:${delay}s"/>`
+        );
+      }
+    });
+    return out.join('');
+  };
+
+  // Sitting cat body (rows 13..22)
+  const bodyRows = [
+    '.....1222344432221......', // R13
+    '....122234444432221.....', // R14
+    '....122234444432221.....', // R15
+    '...12222344444322221....', // R16
+    '...12222344444322221....', // R17
+    '...12222344444322221....', // R18
+    '....122233444332221.....', // R19
+    '....144412222214441.....', // R20
+    '....144411111114441.....', // R21
+    '.....111.......111......', // R22
+  ];
+
+  // Cat head (rows 2..12) — gentle breathing bob
+  const headRows = [
+    '.....11.........11......', // R02
+    '....1421.......1241.....', // R03
+    '....142211111112241.....', // R04
+    '....122221212122221.....', // R05
+    '...12222221212222221....', // R06
+    '...12222222222222221....', // R07
+    '...12244222422244221....', // R08 (eye sockets filled below)
+    '...12244224442244221....', // R09
+    '..W13333344N44333331W...', // R10
+    '...13333444444433331....', // R11
+    '..W.133334444433331.W...', // R12
+  ];
+
+  // Open eyes (2x2 with bright top-left glint pixel!)
+  const openEyesSvg = [
+    // Left eye (cols 6..7, rows 8..9)
+    `<rect x="${ox + 6 * pitch}" y="${oy + 8 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 7 * pitch}" y="${oy + 8 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 6 * pitch}" y="${oy + 9 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 7 * pitch}" y="${oy + 9 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 6 * pitch + 2.5}" y="${oy + 8 * pitch + 2.5}" width="5" height="5" rx="1.2" fill="${C.G}"/>`,
+    // Right eye (cols 15..16, rows 8..9)
+    `<rect x="${ox + 15 * pitch}" y="${oy + 8 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 16 * pitch}" y="${oy + 8 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 15 * pitch}" y="${oy + 9 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 16 * pitch}" y="${oy + 9 * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.E}"/>`,
+    `<rect x="${ox + 15 * pitch + 2.5}" y="${oy + 8 * pitch + 2.5}" width="5" height="5" rx="1.2" fill="${C.G}"/>`,
+  ].join('');
+
+  // Closed eyes (cute horizontal blink lines on row 9)
+  const closedEyesSvg = [
+    `<rect x="${ox + 6 * pitch}" y="${oy + 9 * pitch + 3}" width="${sq * 2 + gap}" height="6" rx="2.2" fill="${C['1']}"/>`,
+    `<rect x="${ox + 15 * pitch}" y="${oy + 9 * pitch + 3}" width="${sq * 2 + gap}" height="6" rx="2.2" fill="${C['1']}"/>`,
+  ].join('');
+
+  // Curving pixel tail on right side (cols 18..22, rows 12..19), pivoted at base
+  const tailCoords = [
+    [18, 19, '1'], [19, 19, '1'], [20, 18, '2'], [20, 17, '2'],
+    [21, 16, '2'], [21, 15, '3'], [21, 14, '3'], [20, 13, '4'],
+    [19, 18, '2'], [20, 16, '3'],
+  ];
+  const tailPivotX = ox + 18.5 * pitch;
+  const tailPivotY = oy + 19.5 * pitch;
+  const tailSvg = tailCoords
+    .map(
+      ([c, r, colKey]) =>
+        `<rect x="${ox + c * pitch}" y="${oy + r * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C[colKey]}"/>`
+    )
+    .join('');
+
+  // Floating pixel sparkles
+  const sparkles = [
+    { c: 2, r: 3, d: '0.2s' },
+    { c: 11, r: 1, d: '1.4s' },
+    { c: 21, r: 4, d: '2.6s' },
+  ]
+    .map(
+      (sp) =>
+        `<rect class="cat-spark" x="${ox + sp.c * pitch}" y="${oy + sp.r * pitch}" width="${sq}" height="${sq}" rx="2.6" fill="${C.S}" style="animation-delay:${sp.d}"/>`
+    )
+    .join('');
+
+  const svg = `
+    <g>${bgSquares.join('')}</g>
+    <g class="cat-wrap">
+      <g class="cat-tail" style="transform-origin:${tailPivotX}px ${tailPivotY}px">${tailSvg}</g>
+      <g class="cat-body">${drawPixels(bodyRows, 13)}</g>
+      <g class="cat-head">
+        ${drawPixels(headRows, 2)}
+        <g class="cat-eyes-open">${openEyesSvg}</g>
+        <g class="cat-eyes-closed">${closedEyesSvg}</g>
+      </g>
+      <g>${sparkles}</g>
+    </g>
+  `;
+
+  const css = `
+    .cat-wrap {
+      opacity: 1;
+      animation: catCycle ${dur}s ease-out infinite both;
+    }
+    .cat-head {
+      animation: catBob 2.6s ease-in-out infinite;
+    }
+    .cat-tail {
+      animation: tailWag 2.4s ease-in-out infinite;
+    }
+    .cat-eyes-open {
+      opacity: 1;
+      animation: eyesOpen 4.2s step-end infinite;
+    }
+    .cat-eyes-closed {
+      opacity: 0;
+      animation: eyesClosed 4.2s step-end infinite;
+    }
+    .cat-spark {
+      opacity: 0.7;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes catCycle {
+      0%, 2% { opacity: 0; transform: translateY(8px); }
+      8%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(2.5px); }
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(9deg); }
+    }
+    @keyframes eyesOpen {
+      0%, 86%, 94%, 100% { opacity: 1; }
+      87%, 93% { opacity: 0; }
+    }
+    @keyframes eyesClosed {
+      0%, 86%, 94%, 100% { opacity: 0; }
+      87%, 93% { opacity: 1; }
+    }
+    @keyframes sparkFloat {
+      0%, 100% { opacity: 0.15; transform: translateY(3px) scale(0.7); }
+      50% { opacity: 0.9; transform: translateY(-4px) scale(1); }
+    }
+  `;
+
+  return { svg, css };
 }
 
 // ---------------------------------------------------------------------------
@@ -397,7 +579,6 @@ function buildSampleData(username) {
   const rand = mulberry32(4202026);
   const weeks = [];
   const totalWeeks = 53;
-  // Deterministic 53-week sample calendar ending 2026-12-20
   const endDate = new Date('2026-12-20T00:00:00Z');
   const startDate = new Date(endDate);
   startDate.setUTCDate(endDate.getUTCDate() - (totalWeeks * 7 - 1));
@@ -412,7 +593,6 @@ function buildSampleData(username) {
       const iso = cur.toISOString().slice(0, 10);
       const dayIndex = w * 7 + d;
 
-      // Create an unmistakable longest streak around weeks 28..31 (22 days) and a current streak (6 days)
       let count = 0;
       if (dayIndex >= 196 && dayIndex <= 217) {
         count = 2 + Math.floor(rand() * 9);
@@ -431,7 +611,6 @@ function buildSampleData(username) {
     weeks.push(week);
   }
 
-  // Compute streaks from sample days
   let longest = 0;
   let longestStart = null;
   let longestEnd = null;
@@ -555,53 +734,70 @@ async function renderHeader(config, avatarGrid, mode) {
   const p = config.theme[mode];
   const width = 1280;
   const height = 420;
-  const dur = 12; // seconds
+  const dur = 12;
 
-  // 1) Left: 40x40 portrait grid of rounded squares in 7 shades of cyan
-  const gridN = avatarGrid.length;
-  const sqSize = 7;
-  const sqGap = 1.5;
-  const pitch = sqSize + sqGap; // 8.5px -> 338.5px total
   const startX = 40;
   const startY = 40;
+  const frameSize = 340;
 
-  const photoRects = [];
-  for (let y = 0; y < gridN; y++) {
-    for (let x = 0; x < gridN; x++) {
-      const shadeIdx = avatarGrid[y][x];
-      let fill;
-      if (shadeIdx < 0) {
-        fill = p.squares[0];
-      } else if (mode === 'light') {
-        // Flip shades for light mode: darker pixels (0) -> darkest cyan (6), bright pixels (6) -> lightest cyan (0)
-        fill = p.photoShades[6 - shadeIdx];
-      } else {
-        // Dark mode: darker pixels (0) -> darkest cyan (0), bright pixels (6) -> brightest cyan (6)
-        fill = p.photoShades[shadeIdx];
+  let leftSvg = '';
+  let leftCss = '';
+
+  if (config.avatar?.mode === 'photo' && avatarGrid) {
+    const gridN = avatarGrid.length;
+    const sqSize = 7;
+    const sqGap = 1.5;
+    const pitch = sqSize + sqGap;
+    const photoRects = [];
+    for (let y = 0; y < gridN; y++) {
+      for (let x = 0; x < gridN; x++) {
+        const shadeIdx = avatarGrid[y][x];
+        let fill;
+        if (shadeIdx < 0) fill = p.squares[0];
+        else if (mode === 'light') fill = p.photoShades[6 - shadeIdx];
+        else fill = p.photoShades[shadeIdx];
+        const rx = (startX + x * pitch).toFixed(1);
+        const ry = (startY + y * pitch).toFixed(1);
+        const delay = (((x + y) / (2 * gridN)) * 1.45).toFixed(2);
+        const cls = shadeIdx < 0 ? 'p-bg' : 'p-sq';
+        photoRects.push(
+          `<rect class="${cls}" x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.6" fill="${fill}" style="animation-delay:${delay}s"/>`
+        );
       }
-      const rx = (startX + x * pitch).toFixed(1);
-      const ry = (startY + y * pitch).toFixed(1);
-      // Diagonal ripple delay 0..1.4s
-      const delay = (((x + y) / (2 * gridN)) * 1.45).toFixed(2);
-      const cls = shadeIdx < 0 ? 'p-bg' : 'p-sq';
-      photoRects.push(
-        `<rect class="${cls}" x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.6" fill="${fill}" style="animation-delay:${delay}s"/>`
-      );
     }
+    leftSvg = `<g>${photoRects.join('')}</g>`;
+    leftCss = `
+      .p-sq { opacity: 1; transform-box: fill-box; transform-origin: center; animation: sqPop ${dur}s ease-out infinite both; }
+      .p-bg { opacity: 0.72; animation: bgFade ${dur}s ease-out infinite both; }
+      @keyframes sqPop {
+        0%, 2% { opacity: 0; transform: scale(0.35); }
+        7%, 88% { opacity: 1; transform: scale(1); }
+        94%, 100% { opacity: 0; transform: scale(0.5); }
+      }
+      @keyframes bgFade {
+        0%, 2% { opacity: 0; }
+        7%, 88% { opacity: 0.72; }
+        94%, 100% { opacity: 0; }
+      }
+    `;
+  } else {
+    const cat = renderAnimatedPixelCat(p, mode, startX, startY, dur);
+    leftSvg = cat.svg;
+    leftCss = cat.css;
   }
 
-  // 2) Right: 5x7 pixel font name on a contribution graph grid
+  // Right: 5x7 pixel font name on a subdued contribution graph grid (high contrast!)
   const bitmap = buildPixelNameBitmap(config.name);
   const nameCols = bitmap[0].length;
   const padCols = 3;
   const padRows = 3;
   const totalCols = Math.max(45, nameCols + padCols * 2);
-  const totalRows = 7 + padRows * 2; // 13 rows
+  const totalRows = 7 + padRows * 2;
   const colOffset = Math.floor((totalCols - nameCols) / 2);
 
   const cell = 14;
   const gap = 3;
-  const cellPitch = cell + gap; // 17px
+  const cellPitch = cell + gap;
   const gridW = totalCols * cellPitch - gap;
   const gridX = Math.round(420 + (820 - gridW) / 2);
   const gridY = 44;
@@ -614,15 +810,14 @@ async function renderHeader(config, avatarGrid, mode) {
     for (let c = 0; c < totalCols; c++) {
       const x = gridX + c * cellPitch;
       const y = gridY + r * cellPitch;
-      // Background contribution graph random square (levels 0..2)
+      // Keep background graph subdued (levels 0..1) so the name pops crisply
       const rv = rand();
-      const lvl = rv < 0.56 ? 0 : rv < 0.84 ? 1 : 2;
+      const lvl = rv < 0.72 ? 0 : 1;
       const bgDelay = ((c / totalCols) * 0.6).toFixed(2);
       bgGraphRects.push(
         `<rect class="g-sq" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${p.squares[lvl]}" style="animation-delay:${bgDelay}s"/>`
       );
 
-      // Check if this cell is part of the 5x7 pixel name
       const br = r - padRows;
       const bc = c - colOffset;
       if (br >= 0 && br < 7 && bc >= 0 && bc < nameCols && bitmap[br][bc]) {
@@ -638,7 +833,6 @@ async function renderHeader(config, avatarGrid, mode) {
     }
   }
 
-  // 3) Role & Location underneath the name grid
   const infoY = gridY + totalRows * cellPitch + 34;
   const roleText = config.role;
   const locText = config.location;
@@ -646,24 +840,19 @@ async function renderHeader(config, avatarGrid, mode) {
   const textUsed = `${roleText}${locText}${handleText}`;
 
   const body = `
-    <!-- Portrait frame -->
-    <rect x="${startX - 8}" y="${startY - 8}" width="${(gridN * pitch - sqGap + 16).toFixed(1)}" height="${(gridN * pitch - sqGap + 16).toFixed(1)}" rx="10" fill="none" stroke="${p.border}" stroke-width="1"/>
-    <g>${photoRects.join('')}</g>
+    <rect x="${startX - 8}" y="${startY - 8}" width="${frameSize + 16}" height="${frameSize + 16}" rx="12" fill="none" stroke="${p.border}" stroke-width="1"/>
+    ${leftSvg}
 
-    <!-- Contribution graph + Pixel Name -->
     <g>${bgGraphRects.join('')}</g>
     <g>${nameRects.join('')}</g>
 
-    <!-- Role & Location -->
     <g class="meta-block">
       <rect x="${gridX}" y="${infoY - 17}" width="12" height="12" rx="2.5" fill="${p.accent}"/>
       <text x="${gridX + 22}" y="${infoY - 5}" font-size="22" font-weight="700" fill="${p.text}">${esc(roleText)}</text>
 
-      <!-- Handle pill on right -->
       <rect x="${gridX + gridW - 122}" y="${infoY - 26}" width="122" height="28" rx="6" fill="${p.tagBg}" stroke="${p.tagBorder}" stroke-width="1"/>
       <text x="${gridX + gridW - 61}" y="${infoY - 7.5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${p.accent}">${esc(handleText)}</text>
 
-      <!-- Location line -->
       <g transform="translate(${gridX}, ${infoY + 18})">
         <path d="M6 1C3.24 1 1 3.24 1 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5zm0 6.8a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z" fill="${p.secondary}"/>
         <text x="20" y="12.5" font-size="15.5" font-weight="400" fill="${p.secondary}">${esc(locText)}</text>
@@ -672,18 +861,9 @@ async function renderHeader(config, avatarGrid, mode) {
   `;
 
   const styles = `
-    .p-sq {
-      opacity: 1;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: sqPop ${dur}s ease-out infinite both;
-    }
-    .p-bg {
-      opacity: 0.72;
-      animation: bgFade ${dur}s ease-out infinite both;
-    }
+    ${leftCss}
     .g-sq {
-      opacity: 0.85;
+      opacity: 0.62;
       animation: gFade ${dur}s ease-out infinite both;
     }
     .n-sq {
@@ -700,19 +880,9 @@ async function renderHeader(config, avatarGrid, mode) {
       opacity: 1;
       animation: metaReveal ${dur}s ease-out infinite both;
     }
-    @keyframes sqPop {
-      0%, 2% { opacity: 0; transform: scale(0.35); }
-      7%, 88% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0; transform: scale(0.5); }
-    }
-    @keyframes bgFade {
-      0%, 2% { opacity: 0; }
-      7%, 88% { opacity: 0.72; }
-      94%, 100% { opacity: 0; }
-    }
     @keyframes gFade {
       0%, 1% { opacity: 0; }
-      6%, 89% { opacity: 0.85; }
+      6%, 89% { opacity: 0.62; }
       95%, 100% { opacity: 0; }
     }
     @keyframes nameLit {
@@ -746,7 +916,7 @@ async function renderHeader(config, avatarGrid, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// CARD 2: About (1280 x 268) — git log --graph
+// CARD 2: About (1280 x 278) — git log --graph
 // ---------------------------------------------------------------------------
 async function renderAbout(config, mode) {
   const p = config.theme[mode];
@@ -789,7 +959,6 @@ async function renderAbout(config, mode) {
   });
 
   const body = `
-    <!-- Top bar -->
     <g>
       <rect x="36" y="24" width="10" height="10" rx="2" fill="${p.squares[2]}"/>
       <rect x="50" y="24" width="10" height="10" rx="2" fill="${p.squares[3]}"/>
@@ -798,10 +967,8 @@ async function renderAbout(config, mode) {
       <line x1="36" y1="50" x2="${width - 36}" y2="50" stroke="${p.border}" stroke-width="1"/>
     </g>
 
-    <!-- Branch line -->
     <line class="branch-line" x1="${lineX}" y1="${firstY}" x2="${lineX}" y2="${lastY}" stroke="${p.squares[2]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${lineLen}" stroke-dashoffset="0"/>
 
-    <!-- Commits -->
     ${rowsSvg.join('')}
   `;
 
@@ -838,7 +1005,7 @@ async function renderAbout(config, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// CARD 3: Stack (1280 x 236) — 8 square tiles per row, flipping in one by one
+// CARD 3: Stack (1280 x 234) — 8 square tiles per row, flipping in one by one
 // ---------------------------------------------------------------------------
 async function renderStack(config, mode) {
   const p = config.theme[mode];
@@ -949,7 +1116,6 @@ async function renderStats(config, data, mode) {
     const cx = startX + colIdx * colW + colW / 2;
     const bx = cx - blockW / 2;
 
-    // Ghost background slots
     const ghosts = [];
     for (let b = 0; b < maxBlocks; b++) {
       const by = baseY - (b + 1) * (blockH + blockGap);
@@ -958,7 +1124,6 @@ async function renderStats(config, data, mode) {
       );
     }
 
-    // Active falling blocks
     const active = [];
     for (let b = 0; b < blocks; b++) {
       const by = baseY - (b + 1) * (blockH + blockGap);
@@ -1062,7 +1227,6 @@ async function renderLanguages(config, data, mode) {
   let textUsed = titleLabel + (data.isSample ? 'Sample data' : '');
 
   const allocated = allocate100Squares(data.languages);
-  // Distinct cyan-family + complementary slate tones so every language is unmistakable
   const langPalette =
     mode === 'light'
       ? ['#005F75', '#0099B8', '#38BCD4', '#7DD8E8', '#3E6B7E', '#8CAAB3']
@@ -1074,7 +1238,6 @@ async function renderLanguages(config, data, mode) {
     for (let i = 0; i < lang.pct; i++) cellColors.push(col);
   });
 
-  // 10x10 grid on left
   const gx = 32;
   const gy = 68;
   const sq = 19;
@@ -1094,7 +1257,6 @@ async function renderLanguages(config, data, mode) {
     );
   }
 
-  // Legend on right
   const lx = 286;
   const ly = 86;
   const legendRows = allocated.map((lang, idx) => {
@@ -1157,7 +1319,7 @@ async function renderLanguages(config, data, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// CARD 6: Streak (1280 x 290) — Full year graph + longest streak wave + stats
+// CARD 6: Streak (1280 x 290) — Full year graph + crisp cyan longest-streak highlight
 // ---------------------------------------------------------------------------
 async function renderStreak(config, data, mode) {
   const p = config.theme[mode];
@@ -1167,13 +1329,16 @@ async function renderStreak(config, data, mode) {
 
   const cal = data.calendar;
   const titleLabel = 'CONTRIBUTION STREAK';
-  let textUsed = titleLabel + 'LessMoreTotal ContributionsCurrent StreakLongest Streakdaysday' + (data.isSample ? 'Sample data' : '');
+  let textUsed =
+    titleLabel +
+    'LessMoreLongest streakTotal ContributionsCurrent StreakLongest Streakdaysday' +
+    (data.isSample ? 'Sample data' : '');
 
   const gx = 38;
   const gy = 86;
   const sq = 13;
   const gap = 3;
-  const pitch = sq + gap; // 16px
+  const pitch = sq + gap;
 
   const longestMap = new Map();
   (cal.longestDates || []).forEach((d, idx) => longestMap.set(d, idx));
@@ -1181,21 +1346,30 @@ async function renderStreak(config, data, mode) {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const monthLabels = [];
   let lastMonth = -1;
+  let lastLabelWeek = -4;
 
   const baseRects = [];
   const streakRects = [];
+
+  // Refined cyan highlight for longest streak (vivid cyan, never blinding white)
+  const streakFill = mode === 'dark' ? '#00C8E8' : '#007B99';
+  const streakStroke = mode === 'dark' ? '#67E8F9' : '#003B4D';
 
   cal.weeks.forEach((week, wIdx) => {
     const firstDay = week[0];
     if (firstDay) {
       const m = new Date(`${firstDay.date}T00:00:00Z`).getUTCMonth();
-      if (m !== lastMonth && wIdx < cal.weeks.length - 2) {
+      if (m !== lastMonth) {
         lastMonth = m;
-        const lbl = months[m];
-        textUsed += lbl;
-        monthLabels.push(
-          `<text x="${gx + wIdx * pitch}" y="${gy - 12}" font-size="11.5" font-weight="400" fill="${p.secondary}">${lbl}</text>`
-        );
+        // Avoid crowded labels at the very start (wIdx 0..1) or within 3 weeks of previous label
+        if (wIdx >= 2 && wIdx - lastLabelWeek >= 3 && wIdx <= cal.weeks.length - 2) {
+          lastLabelWeek = wIdx;
+          const lbl = months[m];
+          textUsed += lbl;
+          monthLabels.push(
+            `<text x="${gx + wIdx * pitch}" y="${gy - 12}" font-size="11.5" font-weight="400" fill="${p.secondary}">${lbl}</text>`
+          );
+        }
       }
     }
 
@@ -1210,22 +1384,19 @@ async function renderStreak(config, data, mode) {
       if (longestMap.has(day.date)) {
         const order = longestMap.get(day.date);
         const sDelay = (1.55 + order * 0.065).toFixed(2);
-        const hlColor = mode === 'dark' ? '#A5F3FC' : '#00485C';
-        const strokeCol = mode === 'dark' ? '#FFFFFF' : '#00B4D8';
         streakRects.push(
-          `<rect class="str-sq" x="${x - 0.5}" y="${y - 0.5}" width="${sq + 1}" height="${sq + 1}" rx="3" fill="${hlColor}" stroke="${strokeCol}" stroke-width="1.2" style="animation-delay:${sDelay}s"/>`
+          `<rect class="str-sq" x="${x + 0.5}" y="${y + 0.5}" width="${sq - 1}" height="${sq - 1}" rx="2.6" fill="${streakFill}" stroke="${streakStroke}" stroke-width="1.3" style="animation-delay:${sDelay}s"/>`
         );
       }
     });
   });
 
-  // Legend below graph
+  // Legend below graph (includes clear Longest streak indicator!)
   const legY = gy + 7 * pitch + 24;
   const legendSquares = p.squares
     .map((c, i) => `<rect x="${gx + 44 + i * 17}" y="${legY - 10}" width="12" height="12" rx="2.5" fill="${c}"/>`)
     .join('');
 
-  // Right-side summary metrics
   const rx = 932;
   const totalStr = fmtNum(cal.totalContributions);
   const firstDate = cal.weeks[0]?.[0]?.date;
@@ -1249,22 +1420,20 @@ async function renderStreak(config, data, mode) {
       ${data.isSample ? sampleBadge(806, 18, p) : ''}
     </g>
 
-    <!-- Full year graph -->
     <g>${monthLabels.join('')}</g>
     <g>${baseRects.join('')}</g>
     <g>${streakRects.join('')}</g>
 
-    <!-- Legend -->
     <g>
       <text x="${gx}" y="${legY}" font-size="11.5" fill="${p.secondary}">Less</text>
       ${legendSquares}
       <text x="${gx + 136}" y="${legY}" font-size="11.5" fill="${p.secondary}">More</text>
+      <rect x="${gx + 194}" y="${legY - 10}" width="12" height="12" rx="2.5" fill="${streakFill}" stroke="${streakStroke}" stroke-width="1.3"/>
+      <text x="${gx + 214}" y="${legY}" font-size="11.5" fill="${p.secondary}">Longest streak</text>
     </g>
 
-    <!-- Divider -->
     <line x1="908" y1="30" x2="908" y2="${height - 30}" stroke="${p.border}" stroke-width="1"/>
 
-    <!-- Metrics -->
     <g class="stat-panel">
       <text x="${rx}" y="62" font-size="12" font-weight="700" fill="${p.secondary}">TOTAL CONTRIBUTIONS</text>
       <text x="${rx}" y="92" font-size="26" font-weight="700" fill="${p.text}">${esc(totalStr)}</text>
@@ -1385,7 +1554,6 @@ async function renderProjectCard(config, project, index, mode) {
   const descLines = wrapText(project.description, 52).slice(0, 3);
   let textUsed = project.name + descLines.join('') + project.language + project.tags.join('');
 
-  // Top-right 3x3 pixel mosaic
   const mosaic = [];
   const rand = mulberry32(9001 + index * 37);
   for (let r = 0; r < 3; r++) {
@@ -1398,7 +1566,6 @@ async function renderProjectCard(config, project, index, mode) {
     }
   }
 
-  // Tags row
   let tagX = 128;
   const tagY = height - 46;
   const tagsSvg = project.tags.map((tag, tIdx) => {
@@ -1423,7 +1590,6 @@ async function renderProjectCard(config, project, index, mode) {
   const body = `
     <g>${mosaic.join('')}</g>
 
-    <!-- Repo square icon + name -->
     <g class="proj-head">
       <rect x="32" y="30" width="24" height="24" rx="5" fill="${p.tagBg}" stroke="${p.tagBorder}" stroke-width="1.2"/>
       <rect x="38" y="36" width="5" height="5" rx="1" fill="${p.squares[3]}"/>
@@ -1435,7 +1601,6 @@ async function renderProjectCard(config, project, index, mode) {
 
     <g class="proj-body">${descSvg}</g>
 
-    <!-- Bottom bar: language dot + tags -->
     <g class="proj-foot">
       <rect x="32" y="${tagY + 6}" width="12" height="12" rx="3" fill="${p.accent}"/>
       <text x="52" y="${tagY + 16.5}" font-size="13.5" font-weight="700" fill="${p.text}">${esc(project.language)}</text>
@@ -1492,10 +1657,13 @@ async function renderLinkCard(config, link, index, mode) {
   const height = 84;
   const dur = 10.5;
 
-  const sub = link.sublabel.length > 22 ? link.sublabel.slice(0, 21) + '...' : link.sublabel;
+  // Smart sublabel sizing so long emails never crowd the corner squares
+  const isLong = link.sublabel.length > 18;
+  const sub = link.sublabel.length > 23 ? link.sublabel.slice(0, 22) + '...' : link.sublabel;
+  const subFontSize = isLong ? 10.5 : 12;
   const textUsed = link.label + sub;
 
-  const iconSvg = renderIcon(link.icon, 28, 28, 28, p.accent);
+  const iconSvg = renderIcon(link.icon, 26, 28, 28, p.accent);
   const cornerSquares = [
     [0, 0, 2],
     [1, 0, 3],
@@ -1504,18 +1672,18 @@ async function renderLinkCard(config, link, index, mode) {
   ]
     .map(([c, r, lvl], i) => {
       const delay = (0.15 + index * 0.1 + i * 0.09).toFixed(2);
-      return `<rect class="l-sq" x="${width - 42 + c * 12}" y="${30 + r * 12}" width="9" height="9" rx="2" fill="${p.squares[lvl]}" style="animation-delay:${delay}s"/>`;
+      return `<rect class="l-sq" x="${width - 38 + c * 11}" y="${31 + r * 11}" width="8.5" height="8.5" rx="2" fill="${p.squares[lvl]}" style="animation-delay:${delay}s"/>`;
     })
     .join('');
 
   const body = `
     <g class="l-icon">
-      <rect x="18" y="18" width="48" height="48" rx="10" fill="${p.tagBg}" stroke="${p.tagBorder}" stroke-width="1.2"/>
+      <rect x="16" y="18" width="48" height="48" rx="10" fill="${p.tagBg}" stroke="${p.tagBorder}" stroke-width="1.2"/>
       ${iconSvg}
     </g>
     <g class="l-text">
-      <text x="80" y="38" font-size="16" font-weight="700" fill="${p.text}">${esc(link.label)}</text>
-      <text x="80" y="58" font-size="12" font-weight="400" fill="${p.secondary}">${esc(sub)}</text>
+      <text x="76" y="38" font-size="16" font-weight="700" fill="${p.text}">${esc(link.label)}</text>
+      <text x="76" y="57.5" font-size="${subFontSize}" font-weight="400" fill="${p.secondary}">${esc(sub)}</text>
     </g>
     <g>${cornerSquares}</g>
   `;
@@ -1636,7 +1804,7 @@ async function renderFooter(config, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// README.md Generator (<picture> with prefers-color-scheme)
+// README.md Generator (<picture> with prefers-color-scheme, compact rows)
 // ---------------------------------------------------------------------------
 function pictureTag(baseName, alt, widthAttr) {
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg"><img alt="${esc(alt)}" src="profile/cards/${baseName}-light.svg" width="${widthAttr}"></picture>`;
@@ -1645,11 +1813,11 @@ function pictureTag(baseName, alt, widthAttr) {
 function generateReadme(config) {
   const projectLinks = config.projects
     .map((proj, idx) => `<a href="${esc(proj.url)}">${pictureTag(`project-${idx}`, `${proj.name}: ${proj.description}`, '49%')}</a>`)
-    .join('\n  ');
+    .join('&nbsp;');
 
   const socialLinks = config.links
     .map((link, idx) => `<a href="${esc(link.url)}">${pictureTag(`link-${idx}`, `${link.label} — ${link.sublabel}`, '23%')}</a>`)
-    .join('\n  ');
+    .join('&nbsp;');
 
   return `<div align="center">
 
@@ -1659,22 +1827,15 @@ ${pictureTag('about', `About ${config.name} — git log`, '100%')}
 
 ${pictureTag('stack', `Tech Stack: ${config.stack.map((s) => s.name).join(', ')}`, '100%')}
 
-<p>
-  ${pictureTag('stats', `${config.name} GitHub Stats`, '49%')}
-  ${pictureTag('languages', `${config.name} Top Languages`, '49%')}
-</p>
+<p>${pictureTag('stats', `${config.name} GitHub Stats`, '49%')}&nbsp;${pictureTag('languages', `${config.name} Top Languages`, '49%')}</p>
 
 ${pictureTag('streak', `${config.name} Contribution Streak`, '100%')}
 
 ${pictureTag('projects-heading', 'Featured Projects', '100%')}
 
-<p>
-  ${projectLinks}
-</p>
+<p>${projectLinks}</p>
 
-<p>
-  ${socialLinks}
-</p>
+<p>${socialLinks}</p>
 
 ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
 
@@ -1689,7 +1850,7 @@ async function main() {
   await loadFonts();
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const data = await loadGithubData(config.username);
-  const avatarGrid = await processAvatar(config);
+  const avatarGrid = config.avatar?.mode === 'photo' ? await processAvatar(config) : null;
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
 

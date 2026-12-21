@@ -33,7 +33,6 @@ text { font-family: 'JetBrains Mono', monospace; }
   ]]></style>
   <rect x="0.75" y="0.75" width="1278.5" height="276.5" rx="14" fill="#EEF8FA" stroke="#CCE4EA" stroke-width="1.5"/>
   
-    <!-- Top bar -->
     <g>
       <rect x="36" y="24" width="10" height="10" rx="2" fill="#4CC9DE"/>
       <rect x="50" y="24" width="10" height="10" rx="2" fill="#0099B8"/>
@@ -42,10 +41,8 @@ text { font-family: 'JetBrains Mono', monospace; }
       <line x1="36" y1="50" x2="1244" y2="50" stroke="#CCE4EA" stroke-width="1"/>
     </g>
 
-    <!-- Branch line -->
     <line class="branch-line" x1="56" y1="86" x2="56" y2="230" stroke="#4CC9DE" stroke-width="3" stroke-linecap="round" stroke-dasharray="144" stroke-dashoffset="0"/>
 
-    <!-- Commits -->
     
       <g class="commit-row" style="animation-delay:0.35s">
         <rect x="49" y="79" width="14" height="14" rx="3" fill="#005F75"/>
