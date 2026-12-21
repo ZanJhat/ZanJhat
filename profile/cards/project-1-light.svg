@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="220" viewBox="0 0 630 220" role="img" aria-label="ZanJhatCraft — Custom Survivalcraft 2 gameplay mod and content expansion built in C#.">
+  <title>ZanJhatCraft — Custom Survivalcraft 2 gameplay mod and content expansion built in C#.</title>
+  <style><![CDATA[
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; src: url(data:font/woff2;base64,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) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; src: url(data:font/woff2;base64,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) format('woff2'); }
+text { font-family: 'JetBrains Mono', monospace; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+    .m-sq {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mPop 11.5s ease-out infinite both;
+    }
+    .proj-head, .proj-body {
+      opacity: 1;
+      animation: fadeUp 11.5s ease-out infinite both;
+    }
+    .tag-pill {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mPop 11.5s ease-out infinite both;
+    }
+    @keyframes mPop {
+      0%, 2% { opacity: 0; transform: scale(0.45); }
+      7%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.45); }
+    }
+    @keyframes fadeUp {
+      0%, 2% { opacity: 0; transform: translateY(6px); }
+      8%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+  ]]></style>
+  <rect x="0.75" y="0.75" width="628.5" height="218.5" rx="14" fill="#EEF8FA" stroke="#CCE4EA" stroke-width="1.5"/>
+  
+    <g><rect class="m-sq" x="552" y="26" width="11" height="11" rx="2.2" fill="#005F75" style="animation-delay:0.15s"/><rect class="m-sq" x="567" y="26" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.25s"/><rect class="m-sq" x="582" y="26" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.35s"/><rect class="m-sq" x="552" y="41" width="11" height="11" rx="2.2" fill="#005F75" style="animation-delay:0.25s"/><rect class="m-sq" x="567" y="41" width="11" height="11" rx="2.2" fill="#A7E4EE" style="animation-delay:0.35s"/><rect class="m-sq" x="582" y="41" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.45s"/><rect class="m-sq" x="552" y="56" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.35s"/><rect class="m-sq" x="567" y="56" width="11" height="11" rx="2.2" fill="#4CC9DE" style="animation-delay:0.45s"/><rect class="m-sq" x="582" y="56" width="11" height="11" rx="2.2" fill="#005F75" style="animation-delay:0.55s"/></g>
+
+    <!-- Repo square icon + name -->
+    <g class="proj-head">
+      <rect x="32" y="30" width="24" height="24" rx="5" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1.2"/>
+      <rect x="38" y="36" width="5" height="5" rx="1" fill="#0099B8"/>
+      <rect x="45" y="36" width="5" height="5" rx="1" fill="#4CC9DE"/>
+      <rect x="38" y="43" width="5" height="5" rx="1" fill="#4CC9DE"/>
+      <rect x="45" y="43" width="5" height="5" rx="1" fill="#005F75"/>
+      <text x="68" y="48.5" font-size="20" font-weight="700" fill="#0A1F24">ZanJhatCraft</text>
+    </g>
+
+    <g class="proj-body"><text x="32" y="96" font-size="14" font-weight="400" fill="#54737A">Custom Survivalcraft 2 gameplay mod and content</text><text x="32" y="118" font-size="14" font-weight="400" fill="#54737A">expansion built in C#.</text></g>
+
+    <!-- Bottom bar: language dot + tags -->
+    <g class="proj-foot">
+      <rect x="32" y="180" width="12" height="12" rx="3" fill="#0099B8"/>
+      <text x="52" y="190.5" font-size="13.5" font-weight="700" fill="#0A1F24">C#</text>
+      
+      <g class="tag-pill" style="animation-delay:0.45s">
+        <rect x="128" y="174" width="127" height="24" rx="6" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1"/>
+        <text x="191.3" y="189.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#54737A">survivalcraft</text>
+      </g>
+      <g class="tag-pill" style="animation-delay:0.59s">
+        <rect x="262.6" y="174" width="77" height="24" rx="6" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1"/>
+        <text x="301.3" y="189.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#54737A">gamedev</text>
+      </g>
+      <g class="tag-pill" style="animation-delay:0.73s">
+        <rect x="348" y="174" width="54" height="24" rx="6" fill="#DFF1F5" stroke="#B8DDE6" stroke-width="1"/>
+        <text x="375.0" y="189.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#54737A">mod</text>
+      </g>
+    </g>
+  
+</svg>

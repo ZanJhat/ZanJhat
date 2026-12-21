@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZanJhat — GitHub Profile README Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    body.light {
+      background: #ffffff;
+      color: #1f2328;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(13, 17, 23, 0.92);
+      border-bottom: 1px solid #30363d;
+      backdrop-filter: blur(8px);
+    }
+    body.light .toolbar {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #d0d7de;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #e6edf3;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    body.light button {
+      border-color: #d0d7de;
+      background: #f6f8fa;
+      color: #1f2328;
+    }
+    button.active {
+      border-color: #00b4d8;
+      background: #0099b8;
+      color: #ffffff;
+    }
+    .stage {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 28px 20px 64px;
+      flex-wrap: wrap;
+    }
+    .readme-frame {
+      width: 100%;
+      max-width: 896px;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+    }
+    .readme-frame.light-frame {
+      border-color: #d0d7de;
+      background: #ffffff;
+      color: #1f2328;
+    }
+    .frame-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .stack img {
+      display: block;
+      height: auto;
+    }
+    .row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5%;
+    }
+    .row.pair > img,
+    .row.pair > a {
+      width: 49%;
+      display: block;
+    }
+    .row.pair > a > img {
+      width: 100%;
+    }
+    .row.links > a {
+      width: 23.5%;
+      display: block;
+    }
+    .row.links > a > img {
+      width: 100%;
+    }
+    .full {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>ZanJhat / README.md — GitHub Width Preview (896px)</h1>
+    <div class="controls">
+      <button id="btn-dark" class="active" onclick="setView('dark')">Dark</button>
+      <button id="btn-light" onclick="setView('light')">Light</button>
+      <button id="btn-both" onclick="setView('both')">Light &amp; Dark</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <script>
+    function renderColumn(mode) {
+      const s = (name) => `profile/cards/${name}-${mode}.svg`;
+      return `
+        <div class="readme-frame ${mode === 'light' ? 'light-frame' : ''}">
+          <div class="frame-label">GitHub README — ${mode} mode (896px)</div>
+          <div class="stack">
+            <img class="full" src="${s('header')}" alt="ZanJhat Header" />
+            <img class="full" src="${s('about')}" alt="About ZanJhat" />
+            <img class="full" src="${s('stack')}" alt="Tech Stack" />
+            <div class="row pair">
+              <img src="${s('stats')}" alt="GitHub Stats" />
+              <img src="${s('languages')}" alt="Top Languages" />
+            </div>
+            <img class="full" src="${s('streak')}" alt="Contribution Streak" />
+            <img class="full" src="${s('projects-heading')}" alt="Featured Projects" />
+            <div class="row pair">
+              <a href="https://github.com/ZanJhat/ZanJhat-Core" target="_blank" rel="noopener">
+                <img src="${s('project-0')}" alt="ZanJhat-Core" />
+              </a>
+              <a href="https://github.com/ZanJhat/ZanJhatCraft" target="_blank" rel="noopener">
+                <img src="${s('project-1')}" alt="ZanJhatCraft" />
+              </a>
+            </div>
+            <div class="row links">
+              <a href="mailto:vannhatle123@gmail.com">
+                <img src="${s('link-0')}" alt="Email" />
+              </a>
+              <a href="https://www.facebook.com/share/1EC7WprDzE/" target="_blank" rel="noopener">
+                <img src="${s('link-1')}" alt="Facebook" />
+              </a>
+              <a href="https://discord.com" target="_blank" rel="noopener">
+                <img src="${s('link-2')}" alt="Discord" />
+              </a>
+              <a href="https://www.tiktok.com/@zanjhat" target="_blank" rel="noopener">
+                <img src="${s('link-3')}" alt="TikTok" />
+              </a>
+            </div>
+            <img class="full" src="${s('footer')}" alt="git push origin main" />
+          </div>
+        </div>`;
+    }
+
+    function setView(view) {
+      document.body.classList.toggle('light', view === 'light');
+      for (const id of ['dark', 'light', 'both']) {
+        document.getElementById('btn-' + id).classList.toggle('active', id === view);
+      }
+      const stage = document.getElementById('stage');
+      if (view === 'both') {
+        stage.innerHTML = renderColumn('light') + renderColumn('dark');
+      } else {
+        stage.innerHTML = renderColumn(view);
+      }
+    }
+
+    setView('both');
+  </script>
+</body>
+</html>

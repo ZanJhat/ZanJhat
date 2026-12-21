@@ -1,0 +1,174 @@
+{
+  "username": "ZanJhat",
+  "name": "ZanJhat",
+  "role": "Survivalcraft Modder",
+  "location": "Ho Chi Minh City, Vietnam",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.14,
+      "top": 0.08,
+      "size": 0.66
+    },
+    "gridSize": 40
+  },
+  "about": [
+    {
+      "message": "Building Mech-Strike on Builda",
+      "date": "today",
+      "ref": "HEAD -> main"
+    },
+    {
+      "message": "Learning Antigravity + Codex workflows",
+      "date": "this week"
+    },
+    {
+      "message": "Iterating on active mods & repos (WIP)",
+      "date": "last month"
+    },
+    {
+      "message": "Initial commit: started coding",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    {
+      "name": "C#",
+      "icon": "csharp"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Three.js",
+      "icon": "threedotjs"
+    },
+    {
+      "name": "GLSL",
+      "icon": "glsl"
+    },
+    {
+      "name": "Blockbench",
+      "icon": "blockbench"
+    },
+    {
+      "name": "Blender",
+      "icon": "blender"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    }
+  ],
+  "projects": [
+    {
+      "name": "ZanJhat-Core",
+      "url": "https://github.com/ZanJhat/ZanJhat-Core",
+      "description": "Core framework mod for Survivalcraft 2 with custom UI widgets, shaders, and command systems.",
+      "language": "C#",
+      "languageColor": "#0099B8",
+      "tags": [
+        "survivalcraft",
+        "modding",
+        "framework"
+      ]
+    },
+    {
+      "name": "ZanJhatCraft",
+      "url": "https://github.com/ZanJhat/ZanJhatCraft",
+      "description": "Custom Survivalcraft 2 gameplay mod and content expansion built in C#.",
+      "language": "C#",
+      "languageColor": "#0099B8",
+      "tags": [
+        "survivalcraft",
+        "gamedev",
+        "mod"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Email",
+      "sublabel": "vannhatle123@gmail.com",
+      "url": "mailto:vannhatle123@gmail.com",
+      "icon": "email"
+    },
+    {
+      "label": "Facebook",
+      "sublabel": "ZanJhat",
+      "url": "https://www.facebook.com/share/1EC7WprDzE/",
+      "icon": "facebook"
+    },
+    {
+      "label": "Discord",
+      "sublabel": "@zan.jhat",
+      "url": "https://discord.com",
+      "icon": "discord"
+    },
+    {
+      "label": "TikTok",
+      "sublabel": "@zanjhat",
+      "url": "https://www.tiktok.com/@zanjhat",
+      "icon": "tiktok"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#EEF8FA",
+      "border": "#CCE4EA",
+      "text": "#0A1F24",
+      "secondary": "#54737A",
+      "squares": [
+        "#DCEEF2",
+        "#A7E4EE",
+        "#4CC9DE",
+        "#0099B8",
+        "#005F75"
+      ],
+      "photoShades": [
+        "#C4EAF1",
+        "#95DCE8",
+        "#5EC9DC",
+        "#26B1CC",
+        "#008FAD",
+        "#006880",
+        "#004152"
+      ],
+      "accent": "#0099B8",
+      "accentBright": "#00B4D8",
+      "tagBg": "#DFF1F5",
+      "tagBorder": "#B8DDE6"
+    },
+    "dark": {
+      "card": "#081215",
+      "border": "#192F36",
+      "text": "#EEF8FA",
+      "secondary": "#87A4AC",
+      "squares": [
+        "#0F2127",
+        "#0B4A59",
+        "#0E7B94",
+        "#00B4D8",
+        "#67E8F9"
+      ],
+      "photoShades": [
+        "#0D333E",
+        "#0D5061",
+        "#0B6F86",
+        "#0091B0",
+        "#00B4D8",
+        "#38D4F0",
+        "#90F0FD"
+      ],
+      "accent": "#00B4D8",
+      "accentBright": "#67E8F9",
+      "tagBg": "#0F242B",
+      "tagBorder": "#1E424D"
+    }
+  }
+}

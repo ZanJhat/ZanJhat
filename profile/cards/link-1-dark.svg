@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="84" viewBox="0 0 305 84" role="img" aria-label="Facebook (ZanJhat)">
+  <title>Facebook (ZanJhat)</title>
+  <style><![CDATA[
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; src: url(data:font/woff2;base64,d09GMgABAAAAAASwABAAAAAACVgAAARUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhwoBmA/U1RBVF4AdBEICocIhXILHAABNgIkAxwEIAWEPgcgDAcbjgfILgZyMppXIpR4aa1MLeSW3V5T8uOri4f/1nq7r7r/T6ZqOkCso5AUEDkEC6Qid9UKhXB8EO1qwvk/nfplh5hNdyfJATbxRTHjMgUKBFtfh6nDBDjldS5vbWsNudbPf1iA/C8sm/9jpovkgVYCj2Y8+svSouaoAJpNZByZNr0CuTc7PZJ7t6g30Klw71MJtAFJJdRCtx5C1hYC2QhtmEVLtjRQpIYOEMgmGSACvltzlCZCUAE4jeq0MY50ka6uVmBl1Du2mwkEEi0Ndxi4YgGA7y2RqP7//5biz4sZY4D54P1z0qT0GWPkC6GnhAHEmEB06oAnwQCHjtMAUylM0qBAJaToAxCokKKO26Svkc5TYzuIH0FCxVkZMy7PzmuqiNWW2GAicPLwC0t08IKksNDv7HzltcfuuuOWG665VGieFaJDb9CAYUAfEONAXASgxhS00KSMWBXzkrlfbi+NvTqGlTQ2Df0qakt+o60/MO26+j7K5afl2vOocjT15ScljrSZxsEG1r0748rzUoalHuWrT0aUfHherj2VcuTBl9+ux3aNfPWByw/p203NkLuKtWXoCoYKCMigz2Rq6FP5s6OQ3rwu33kSCK0ZX/r2CWB5SvsVe3+0Zgu5T1O6CrxNKVdv8hSAPmRDMWwq0WWAkwL4o2TOArVShZBGYLmstBCH5XS5FDteT6X7M2v1CgflrUOnki4Tq1xDKB7Ovnq5urho/+kkaDevjXOqm/HbU6vgX2vDHsPWtqDXPlmcfbM0jYeIqUh5TK23B6kmZ/BWfp9l4ReUaF8xs/NofHp04husbHGr1hR1NV7TZx8y5wfUyVXrrFoI2m/bArbI9jJm0QVEvryIePkFeWOYbJHd0/M2fIHMW+sHEnvcKdJv7kNLSxKeyC/KeVayhJZ7TSL9MSeMtvDO2Tmb4gKaszoKfHBaEdXNr/8nTjb391ARd3xvkPRjxMtlmMft+bD1lY+9tX14W8mrqdMQM3kkcrSwhHhkA/srd303zw58nv/VaO/Nv0fOMsmEKP8eQNmGoz3Ijuk5Gz4hc9ZFQQ5kVnyK52wBeFeCMTpBg0GyQjzgfknwLN3Z5NmrqqtXN1/9uvpNc6UXVAAQSDPribmXN+2V0t+KquoneP3ooyvw+tWDn/9a7owmQ3WGbgkEvwN4AwDm/84qGI087uuY2I3Twiy0tCzs608tYtC4o6ePddNtV0korqpE3cLX/iwJYYSvhKSXe4TKLCeE2gwuQpdhtvDdpulhCNoGFdQ89NH7DZk/cx8lWC0siApZl0AFeAn0nLzcPBI2OCUQMZRXSNy2sJCwcSpObkkBVIyOU0ycF3pVlxkTZkybptd2xRy6EinqS2IDIZGefMpcYjwrLCIrZqNAV+VUD1a55gZxZqNzuz0xYT5OAm07LCnBIyyGpRziOS4hIm7FpEluXvB1SQcmCMKCJiVUOmmvZZhYw1snM0Bw/Tw6X98AAAAA) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; src: url(data:font/woff2;base64,d09GMgABAAAAAAS0ABAAAAAACSwAAARbAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhwoBmA/U1RBVEwAdBEICocIhV8LHAABNgIkAxwEIAWEJgcgDAcbUQdRVFEqyb4qsI1FYw5HxniTuZOOZknWTnDyspUfv6V0ES5NHgtfQl8iKtbInj14QBDyhUQIyLhUlI2LcDECUDk2Nvw/ednPpKukKahxiZQYMCOlSOtUmPa9nhY8EseeVgYB7fyqiyCIoEsgCqTh7gY+kQHYQOv/ssbC/Q+wC9tt7JwrIiJGo/H6/++nLpomsItLoRmP3rKp7G8UhRU4oDo+gSqsFtro2zSacLjBeWHUIbSX9qMSjAJKI1rRGxDDRkUwbFUEZBw2dMBGLfwXBMP2JeGMnOt3UYwLvGBOqzY+rk866s09wBkenEUQSkExxIrHyNMO4KVDTPrz7x4Sh8nYhHzfH1KtnmDTOhGDCrM42MV5nloYBM9uyoFMiFkeGlFhEiAoSKlP1AT1g0KDWaiwyu4JOMQHqnWojpyekYUdjTnSQ6VIru9074wKExRWJHI0gTXmNcvAJEgF2QC0MweJUqLUJs3/YT8sEg/2igrDgokgPy9/fB0BnsKGRbkfIPjkbXz5LoJiCOExeQ9HzJ4IAQYCOvtHTD3EcWTqBua+FoI9fDiFfR+KgaV36lp+iCCYew0mr6/vlooB1uHQgadMzdAZJdy1TN0hlluAiLcRQFX5em8ntudGF6rV3IzG790bwe6D0V7m1XCTYrn9Eb43Jdddw2iftiAKMRJcKsO6MBjPA7N3ll0rFyIQspdrcEcAvGI1iePQ8uQCU3+Wz3C5QAzTkyMWNue5WPwsZ/Ugk4xaJ4egeTDhRxSzfzDxB5+BH5s6KVlDq12iX+KmFGamtjeNbGwcVmiMjKGrf1gbkF8kq45VicvF6RULSU8TkhtAvqmyuaFiLcI68oTdgU5Hrv1tOqxd30Nt1rK1xu08icgtkvC4UqFbKIWsIdIiytOWuyvyNBli443aOAo2zcUTbBEuC7cKeK40lqPoaAUZQ6RZnKstc5cBBJxklanyU+vbk/NHctIK7aMEOdLhXxmVp8zOZvMC3yDQ+IQ9zbHERVQ21Ve1au0KK6sUiLlZ1SIptDxhVyRzD1d20/7w1bm3kndwkTRindYifZA0iXK15YvlAAEHWW0EzLIlgtHiELROfFFsFPD7xYuiAbA0SyWNPpt7Nu8c33m3566PSLilBwAC1IGH7NiZZI134f/BBv0E+HxnLwH4/OTWn5+FokuBfsERvQLh41tqjjD++ZaAsLMmPibXIkqzXI1IpEYt+aXSIRjzwqBX+nWLNQojnmskD+GTHwpi1Tkogz5B48A8tPZpobOM5PR2xXGFUfPQG/QJJowa/o8mYbhFc6K41GJQHKz0JIyszCwYdYwY5XpRrFz6NKK50DKVozkYdDHq1ceK5hJDIIsAH1+ZYwgtJnOutoBUXa7gRFVa+P7pFWjdhvW+RXYzPS/UJ0YHC6OYGzpa9BKfjZF+bbcy/RgWtN5Z+pQ9HYzuWmw+Li4z6+iV9NPJokdz4p5QLPeNWCqUlex/BEBEv4utPQ==) format('woff2'); }
+text { font-family: 'JetBrains Mono', monospace; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+    .l-sq {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sqPop 10.5s ease-out infinite both;
+    }
+    .l-icon, .l-text {
+      opacity: 1;
+      animation: fadeIn 10.5s ease-out infinite both;
+    }
+    @keyframes sqPop {
+      0%, 2% { opacity: 0; transform: scale(0.35); }
+      7%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.35); }
+    }
+    @keyframes fadeIn {
+      0%, 2% { opacity: 0; }
+      7%, 88% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+  ]]></style>
+  <rect x="0.75" y="0.75" width="303.5" height="82.5" rx="14" fill="#081215" stroke="#192F36" stroke-width="1.5"/>
+  
+    <g class="l-icon">
+      <rect x="18" y="18" width="48" height="48" rx="10" fill="#0F242B" stroke="#1E424D" stroke-width="1.2"/>
+      <g transform="translate(28, 28) scale(1.1667)"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#00B4D8"/></g>
+    </g>
+    <g class="l-text">
+      <text x="80" y="38" font-size="16" font-weight="700" fill="#EEF8FA">Facebook</text>
+      <text x="80" y="58" font-size="12" font-weight="400" fill="#87A4AC">ZanJhat</text>
+    </g>
+    <g><rect class="l-sq" x="263" y="30" width="9" height="9" rx="2" fill="#0E7B94" style="animation-delay:0.25s"/><rect class="l-sq" x="275" y="30" width="9" height="9" rx="2" fill="#00B4D8" style="animation-delay:0.34s"/><rect class="l-sq" x="263" y="42" width="9" height="9" rx="2" fill="#00B4D8" style="animation-delay:0.43s"/><rect class="l-sq" x="275" y="42" width="9" height="9" rx="2" fill="#67E8F9" style="animation-delay:0.52s"/></g>
+  
+</svg>
